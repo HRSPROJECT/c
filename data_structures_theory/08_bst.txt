@@ -1,0 +1,88 @@
+AIM:
+To design and implement various operations on a Binary Search Tree (BST), including insertion, searching, deletion, and traversal (display).
+
+PREREQUISITES:
+• Understanding of hierarchical data structures and node-based memory allocation.
+• Concepts of binary trees and the BST property (left subtree keys < root key < right subtree keys).
+• Familiarity with recursion and pointer/reference manipulation.
+
+OBJECTIVES:
+1. To understand the concept and structural properties of a Binary Search Tree.
+2. To implement node insertion while preserving the BST ordering property.
+3. To implement efficient searching and tree traversal techniques.
+4. To handle complex node deletion cases.
+
+INPUT:
+• Integer keys entered by the user for building the tree.
+• Target keys to be searched or deleted.
+
+OUTCOME:
+User will be able to:
+• Construct a balanced or unbalanced BST by inserting new keys.
+• Search for the existence of any key in logarithmic or linear time.
+• Delete any specified key while maintaining BST structure.
+• Display the tree elements using inorder traversal in sorted order.
+
+--------------------------------------------------------------------------------
+DESCRIPTION & ALGORITHMS
+--------------------------------------------------------------------------------
+A Binary Search Tree (BST) is a node-based binary tree data structure that satisfies the following properties:
+• The left subtree of a node contains only nodes with keys lesser than the node's key.
+• The right subtree of a node contains only nodes with keys greater than the node's key.
+• The left and right subtrees must each also be a Binary Search Tree.
+
+1. INSERT ALGORITHM (Insert(root, key)):
+• If the root is NULL, create a new node with the given key and return it.
+• If key < root.data, recursively call Insert(root.left, key) and attach it to root.left.
+• If key > root.data, recursively call Insert(root.right, key) and attach it to root.right.
+• Return the unchanged root pointer.
+
+2. SEARCH ALGORITHM (Search(root, key)):
+• If root is NULL or root.data == key, return root (found or not found).
+• If key < root.data, recursively search in the left subtree: Search(root.left, key).
+• If key > root.data, recursively search in the right subtree: Search(root.right, key).
+
+3. DELETION ALGORITHM (Delete(root, key)):
+• Step 1: Find the node with key to be deleted using standard search.
+• Case 1 (Leaf Node): Simply delete the node and set its parent's pointer to NULL.
+• Case 2 (One Child): Replace the node with its non-empty child and delete the node.
+• Case 3 (Two Children): Find the Inorder Successor (minimum node in the right subtree), copy its value to the node being deleted, and then recursively delete the successor.
+
+4. DISPLAY TRAVERSAL ALGORITHM (Inorder(root)):
+• Traverse the left subtree: Inorder(root.left).
+• Visit the root node and print its data.
+• Traverse the right subtree: Inorder(root.right).
+
+--------------------------------------------------------------------------------
+COMPLEXITY & CONCLUSION
+--------------------------------------------------------------------------------
+TIME COMPLEXITY:
+| Operation           | Average Case | Worst Case |
+| Insert              | O(log n)     | O(n)       |
+| Search              | O(log n)     | O(n)       |
+| Delete              | O(log n)     | O(n)       |
+| Display (Traversal) | O(n)         | O(n)       |
+
+CONCLUSION:
+The Binary Search Tree provides an efficient hierarchical framework for dynamic data storage and retrieval. While insertion, searching, and deletion operate efficiently in O(log n) time for balanced trees, skewed trees can degrade performance to O(n). This assignment strengthens the understanding of recursive pointer structures, conditional logic, and advanced deletion handling in trees.
+
+--------------------------------------------------------------------------------
+QUESTIONS & ANSWERS
+--------------------------------------------------------------------------------
+Q1) What is a BST, and how does it differ from a standard Binary Tree?
+Ans: A BST is a binary tree where left subtree keys are smaller and right subtree keys are larger than the node, while a plain binary tree has no ordering value rule.
+
+Q2) What is the fundamental ordering property of a BST?
+Ans: For every node, all keys in the left subtree are smaller and all keys in the right subtree are larger, recursively.
+
+Q3) Explain the three cases of deleting a node from a BST.
+Ans:
+• Leaf: Remove it directly.
+• One child: Replace it with its child.
+• Two children: Replace its value with its inorder successor and delete that successor node.
+
+Q4) Which traversal prints BST keys in sorted order and why?
+Ans: Inorder traversal (Left, Root, Right), because it visits smaller keys first, then the root node, and then larger keys.
+
+Q5) When does a BST degenerate into a linked list, and what is the impact?
+Ans: When keys are inserted in sorted order, making the tree height n; as a result, search, insert, and delete degrade from O(log n) to O(n).

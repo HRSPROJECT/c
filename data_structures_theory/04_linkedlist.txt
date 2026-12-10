@@ -1,0 +1,104 @@
+TITLE:
+Create a Student Record Management System using Linked List.
+
+AIM:
+Create a Student Record Management System using a Linked List:
+• Use a singly/doubly linked list to store student data (RollNo, Name, Marks).
+• Perform operations: Add, Delete, Update, Search, and Sort.
+• Display records in ascending/descending order based on marks or roll number.
+
+INPUT:
+Individual student details (Roll Number, Name, Marks).
+
+OUTPUT:
+Maintained information of the students.
+
+OBJECTIVES:
+To maintain students' information by performing different operations like add, delete, update, search, and sort on a singly linked list.
+
+--------------------------------------------------------------------------------
+THEORY: LINKED LIST
+--------------------------------------------------------------------------------
+DEFINITION:
+A linked list is a sequence of nodes connected together via links. Each node contains data items and a connection (pointer/reference) to another node. Linked list is the second most-used data structure after arrays.
+
+COMPONENTS OF A LINKED LIST:
+• Data Element: Each node of a linked list contains data called an element.
+• Next: Each node contains a link to the next node called Next.
+• Head / Start: A linked list contains a connection link to the first node called Head.
+
+LINKED LIST REPRESENTATION:
+It can be visualized as a chain of nodes where every node points to the next node:
+Head -> [Data | Next] -> [Data | Next] -> [Data | Next] -> Null
+
+TYPES OF LINKED LISTS:
+1. Singly Linked List: Item navigation is forward only.
+2. Doubly Linked List: Items can be navigated both forward and backward.
+3. Circular Linked List: The last item contains a link to the first element as next (and in doubly circular, the first element has a link to the last element as previous).
+
+SINGLY LINKED LIST:
+A singly linked list is a collection of an ordered set of elements whose size may vary according to program needs. Each node consists of two parts:
+• Data part: Stores actual information represented by the node.
+• Link part: Stores the address of its immediate successor.
+
+ADVANTAGES OF SINGLY LINKED LIST:
+• Very easy to access nodes in the forward direction.
+• Insertion and deletion of a node are very easy.
+• Requires less memory compared to doubly or circular doubly linked lists.
+• Easy data structure to implement.
+• Memory can be allocated or deallocated dynamically during execution.
+• Insertion and deletion do not require shifting all subsequent elements as in an array.
+
+DISADVANTAGES OF SINGLY LINKED LIST:
+• Accessing the preceding node is not possible as there is no backward pointer.
+• Accessing an arbitrary node takes O(n) time (no random access).
+
+--------------------------------------------------------------------------------
+OPERATIONS ON SINGLY LINKED LIST
+--------------------------------------------------------------------------------
+1. INSERTION:
+• Insertion at Beginning: Inserts a new node at the front of the list by adjusting the head pointer.
+• Insertion at End of the List: Traverses to the last node and attaches the new node at the end.
+• Insertion after Specified Node: Traverses to a desired node and inserts the new node immediately after it.
+
+2. DELETION & TRAVERSING:
+• Deletion at Beginning: Removes the first node by moving the head pointer to the second node.
+• Deletion at the End of the List: Traverses to the second-last node and sets its next pointer to Null.
+• Deletion after a Specified Node: Traverses to the target node and bypasses the node to be deleted.
+• Traversing: Visiting each node in the linked list sequentially to display or process stored data.
+
+3. SEARCHING & SORTING:
+• Searching: Compares each node's key with the target value; returns details if found, or reports not found.
+• Sorting: Arranges records in ascending or descending order based on Roll Number or Marks.
+
+--------------------------------------------------------------------------------
+ALGORITHM
+--------------------------------------------------------------------------------
+1. Start the program.
+2. Create a Singly Linked List to store Roll No, Name, and Marks of students.
+3. Display a menu of operations.
+4. If the user selects Add, create a new node and insert the student record into the linked list.
+5. If the user selects Delete, search for the student using Roll No and delete the corresponding node.
+6. If the user selects Update, search for the student and modify the required details.
+7. If the user selects Search, search the linked list using Roll No and display the student details.
+8. If the user selects Sort/Display, arrange the student records in ascending or descending order based on Roll No or Marks and display them.
+9. Repeat the operations until the user chooses Exit.
+10. Stop the program.
+
+--------------------------------------------------------------------------------
+QUESTIONS & ANSWERS
+--------------------------------------------------------------------------------
+Q1) What is a linked list?
+Ans: A linear data structure where elements (nodes) are stored non-contiguously in memory, each node holding data and a pointer to the next node.
+
+Q2) Can you represent a linked list graphically?
+Ans: Yes—each node has a data field and a pointer field, chained together and ending in null (e.g., Head -> [Data | Next] -> Null).
+
+Q3) How many pointers are needed for a simple singly linked list?
+Ans: One pointer per node (next), plus a head pointer to the first node.
+
+Q4) What are the types of linked lists?
+Ans: Singly linked list, doubly linked list, and circular linked list (which can itself be singly or doubly circular).
+
+Q5) How do you represent a linked list node?
+Ans: As a structure or class with two fields: data (the value) and next (pointer to the next node).

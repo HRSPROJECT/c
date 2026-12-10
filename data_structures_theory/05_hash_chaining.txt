@@ -1,0 +1,84 @@
+TITLE:
+Design and Implementation of Hash Table using Division Method and Chaining.
+
+AIM:
+To design and implement a hash table of fixed size using the division method for the hash function and resolve collisions using chaining (separate chaining). The program should support insertion, searching, deletion, and displaying of keys.
+
+PREREQUISITES:
+• Understanding of arrays/lists and their indexing.
+• Concepts of hashing, collisions, and bucket structures.
+• Familiarity with the modulus operator.
+
+OBJECTIVES:
+• Understand hash table concepts and design.
+• Design a hash function and resolve collisions.
+• Implement collision resolution via chaining.
+• Perform core table operations (insert, search, delete, display).
+
+INPUT PARAMETERS:
+• Fixed size of hash table (e.g., 10).
+• Integer keys (and values) entered for insertion.
+• Target keys for searching or deletion.
+
+OUTCOME:
+• Insert keys into table chains.
+• Search key existence within buckets.
+• Delete keys safely from buckets.
+• View current chain state.
+
+--------------------------------------------------------------------------------
+DESCRIPTION & THEORY
+--------------------------------------------------------------------------------
+A hash table is a data structure that maps keys to indices using a hash function.
+
+DIVISION METHOD FORMULA:
+h(k) = key % m
+where:
+• k = key
+• m = size of the hash table
+
+EXAMPLE:
+Insert keys 10, 20, 30 in a table of size 10 with h(k) = k % 10:
+• h(10) = 0 -> Table[0] = [10]
+• h(20) = 0 -> Collision! Append to chain -> Table[0] = [10, 20]
+• h(30) = 0 -> Collision again! Append to chain -> Table[0] = [10, 20, 30]
+
+CHAINING (OPEN HASHING):
+Each table slot holds a dynamic list (chain) of entries hashing to that index. If multiple keys hash to the same index, they are stored sequentially in the chain.
+
+OPERATIONS:
+1. insert(key): Compute index = key % m. Check if key exists in Table[index] (update if found). If not present, append to the end of the list at Table[index].
+2. search(key): Compute index = key % m. Search elements in Table[index]. Return value/True if found, otherwise None/False.
+3. delete(key): Compute index = key % m. Search and remove the key from Table[index] if present.
+4. display(): Loop from i = 0 to m - 1. Print chain elements (e.g., 10 -> 20) or empty/None.
+
+--------------------------------------------------------------------------------
+COMPLEXITY & CONCLUSION
+--------------------------------------------------------------------------------
+TIME COMPLEXITY:
+| Operation | Average Case | Worst Case |
+| Insert    | O(1)         | O(n)       |
+| Search    | O(1)         | O(n)       |
+| Delete    | O(1)         | O(n)       |
+| Display   | O(m + n)     | O(m + n)   |
+
+CONCLUSION:
+Chaining effectively resolves collisions by maintaining separate lists at each index, preventing primary clustering issues seen in linear probing.
+
+--------------------------------------------------------------------------------
+QUESTIONS & ANSWERS
+--------------------------------------------------------------------------------
+Q1) What is a hash table?
+Ans: A data structure that maps keys to array indices using a hash function for average O(1) search, insert, and delete operations.
+
+Q2) Explain the division method of hashing with an example.
+Ans: h(k) = k mod m. For example, 50 mod 7 = 1, so key 50 goes to index 1.
+
+Q3) What is a collision in hashing?
+Ans: When two different keys hash to the same index, e.g., 15 and 22 both map to index 1 when m = 7.
+
+Q4) What is chaining in collision resolution?
+Ans: Each index holds a linked list (or dynamic list) that stores all keys hashing to that index.
+
+Q5) What is the worst-case time complexity of searching with chaining, and when does it occur?
+Ans: O(n), which occurs when all keys hash to the same index, forming one long linked list.

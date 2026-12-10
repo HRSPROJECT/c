@@ -1,0 +1,95 @@
+AIM:
+To design and implement a hash table of fixed size using the division method for the hash function and resolve collisions using linear probing. The program should support insertion, searching, deletion, and displaying of keys.
+
+PREREQUISITES:
+• Understanding of arrays/lists and their indexing.
+• Concepts of hashing, collisions, and probing techniques.
+• Familiarity with the modulus operator.
+
+OBJECTIVES:
+1. To understand the concept of hash tables.
+2. To learn how to design a hash function using the division method.
+3. To implement collision resolution using linear probing.
+4. To perform basic operations on a hash table:
+   • Insert a key
+   • Search a key
+   • Delete a key
+   • Display the hash table
+
+INPUT:
+• Fixed size of hash table.
+• Keys (integer values) entered by the user for insertion.
+• Keys to be searched or deleted.
+
+OUTCOME:
+User will be able to:
+• Insert new keys into the hash table.
+• Search for the existence of a key.
+• Delete a key from the hash table.
+• View the current state of the hash table.
+
+--------------------------------------------------------------------------------
+DESCRIPTION & THEORY
+--------------------------------------------------------------------------------
+A hash table is a data structure that maps keys to indices using a hash function.
+
+DIVISION METHOD:
+The division method uses the formula:
+h(k) = key mod m   or   h(k) = key % m
+where k is the key and m is the size of the hash table.
+
+COLLISION:
+A collision occurs when two keys map to the same index. To resolve collisions, linear probing is used: if the computed slot is occupied, check the next slot (index + 1) % m. Deletion requires marking a slot as "<DELETED>" (a tombstone) to avoid breaking the probe sequence for subsequent keys.
+
+LINEAR PROBING (CLOSED HASHING):
+A collision resolution technique in hashing where, if the computed hash index is already occupied, we search linearly (next slot) until an empty slot is found.
+Probe sequence: h(k, i) = (h(k) + i) % m
+where:
+• h = hash function
+• i = probe number (0, 1, 2, ...)
+• m = table size
+
+EXAMPLE OF LINEAR PROBING:
+Suppose we have a hash table of size 7 and want to insert the keys [10, 20, 15, 7, 22] using the hash function key % 7:
+• 10 % 7 = 3 -> placed at index 3
+• 20 % 7 = 6 -> placed at index 6
+• 15 % 7 = 1 -> placed at index 1
+• 7 % 7  = 0 -> placed at index 0
+• 22 % 7 = 1 -> collision! Next free index is 2 -> placed at index 2
+
+Resulting Hash Table:
+Index | Key
+------|-----
+  0   | 7
+  1   | 15
+  2   | 22
+  3   | 10
+  4   | None
+  5   | None
+  6   | 20
+
+--------------------------------------------------------------------------------
+CONCLUSION
+--------------------------------------------------------------------------------
+• The hash table provides efficient operations for insertion, searching, and deletion.
+• Using the division method for the hash ensures uniform distribution of keys.
+• Linear probing effectively resolves collisions, though it may cause primary clustering.
+• This assignment enhances the understanding of hashing techniques and collision handling.
+
+--------------------------------------------------------------------------------
+QUESTIONS & ANSWERS
+--------------------------------------------------------------------------------
+Q1) What is a hash table?
+Ans: A data structure that maps keys to array indices using a hash function for average O(1) search, insert, and delete operations.
+
+Q2) Explain the division method of hashing with an example.
+Ans: h(k) = k mod m. For example, 15 and 22 both map to index 1 when m = 7.
+
+Q3) What is a collision in hashing?
+Ans: When two different keys hash to the same index.
+
+Q4) What is linear probing?
+Ans: A collision resolution method that checks the next slots one by one using (h(k) + i) mod m until an empty slot is found.
+
+Q5) What happens when the table is full?
+Ans: No empty slot remains, so insertion fails (overflow) after probing through every slot. The fix is to resize the table and rehash all keys.

@@ -1,0 +1,72 @@
+AIM:
+Implementing a real-time undo/redo system for a text editor application using a Stack data structure. The system should support the following operations:
+• Make a change: A new change to the document is made.
+• Undo change (Action): Revert the most recent change and store it for potential redo.
+• Redo Action: Reapply the most recently undone action.
+• Display Document State: Show the current state of the document after undoing or redoing an action.
+
+PREREQUISITES:
+Knowledge of stack operations (push, pop, peek), text editing basics, and undo/redo concepts.
+
+OBJECTIVES:
+To understand how to use Stack data structures for implementing undo and redo operations in real-time applications like text editors.
+
+INPUT:
+User actions (typed text, modifications).
+
+OUTCOME:
+Display the document state after performing Make Change, Undo, and Redo operations.
+
+--------------------------------------------------------------------------------
+DESCRIPTION & THEORY
+--------------------------------------------------------------------------------
+A Stack is a linear data structure that follows the LIFO (Last In, First Out) principle. This means the element that is inserted last is the first one to be removed. It is widely used in programming for managing function calls, expression evaluation, and undo/redo operations.
+
+KEY OPERATIONS ON STACK:
+1. Push(x): Insert an element x at the top of the stack.
+2. Pop(): Remove and return the top element of the stack.
+3. Peek / Top(): Return the top element without removing it.
+4. IsEmpty(): Check whether the stack is empty.
+
+APPLICATIONS OF STACK:
+• Function call management (recursion).
+• Expression evaluation and conversion (infix to postfix).
+• Undo/Redo functionality in text editors.
+• Browser history navigation.
+• Backtracking algorithms.
+
+ADVANTAGES OF STACK:
+• Simple to implement.
+• Provides efficient O(1) push and pop operations.
+• Useful for reversing data and managing state.
+
+DISADVANTAGES OF STACK:
+• Fixed size if implemented using static arrays.
+• Only the top element is accessible.
+
+--------------------------------------------------------------------------------
+UNDO / REDO MECHANISM USING TWO STACKS
+--------------------------------------------------------------------------------
+Stacks are key to implementing Undo/Redo. Text editors use two stacks (Undo Stack and Redo Stack):
+1) Make a change: Push current state/change onto Undo Stack and clear Redo Stack.
+2) Undo: Pop from Undo Stack and push onto Redo Stack.
+3) Redo: Pop from Redo Stack and push back onto Undo Stack.
+4) Display: Show the current document state after each operation.
+
+This enables efficient real-time editing in notepads, word processors, and IDEs.
+
+ADVANTAGES OF STACK-BASED UNDO/REDO:
+• Provides flexibility in editing.
+• Improves user experience by restoring previous states.
+• Efficient with stack operations (O(1) per action).
+
+DISADVANTAGES:
+• Memory consumption may increase with a very large edit history.
+• Limited by stack size if not managed properly.
+
+ALGORITHM:
+1. Initialize two stacks: UndoStack and RedoStack.
+2. On Make_Change(action): Push current state to UndoStack, update document, and clear RedoStack.
+3. On Undo(): If UndoStack is not empty, push current state to RedoStack and pop the previous state from UndoStack.
+4. On Redo(): If RedoStack is not empty, push current state to UndoStack and pop the undone state from RedoStack.
+5. Display the current document state.

@@ -1,0 +1,92 @@
+TITLE:
+Consider a particular area in your city. Note the popular locations in that area. Assume these locations represent nodes of a graph. If there is a route between two locations, it is represented as connections between nodes. Find out the sequences in which you will visit these locations starting from A using (i) BFS and (ii) DFS. Represent the given graph using an adjacency matrix to perform DFS and an adjacency list to perform BFS.
+
+OBJECTIVE:
+To represent a graph using:
+• Adjacency Matrix and perform DFS traversal.
+• Adjacency List and perform BFS traversal.
+So as to determine the sequence in which locations (nodes) are visited starting from a given node.
+
+--------------------------------------------------------------------------------
+THEORY
+--------------------------------------------------------------------------------
+A graph is a collection of nodes (vertices) connected by edges. It can represent locations and the possible paths between them.
+
+1. ADJACENCY MATRIX:
+A 2D matrix used to represent edges between vertices. If there is an edge between vertex i and vertex j, then matrix[i][j] = 1, else 0.
+
+2. ADJACENCY LIST:
+A dictionary or list of lists where each vertex stores a list of its adjacent vertices.
+
+3. GRAPH TRAVERSAL:
+Graph traversal is the process of visiting nodes in a graph in a systematic manner:
+• DFS (Depth-First Search): Traverses depth-wise using a stack or recursion. Visits a node and then explores its unvisited neighbors deeply before backtracking.
+• BFS (Breadth-First Search): Traverses level-wise using a queue. Visits all neighbors of a node before moving to the next level.
+
+EXAMPLE:
+Consider the locations in a city: A, B, C, D
+Connections: A-B, A-C, B-D, C-D
+
+Adjacency Matrix (for DFS):
+    A  B  C  D
+A [ 0  1  1  0 ]
+B [ 1  0  0  1 ]
+C [ 1  0  0  1 ]
+D [ 0  1  1  0 ]
+
+Adjacency List (for BFS):
+A: [B, C]
+B: [A, D]
+C: [A, D]
+D: [B, C]
+
+--------------------------------------------------------------------------------
+ALGORITHMS
+--------------------------------------------------------------------------------
+1. ALGORITHM FOR DFS USING ADJACENCY MATRIX:
+Input: Adjacency Matrix adj[][], Number of nodes n, Start node start.
+Output: DFS traversal order of the graph.
+
+Steps:
+1. Initialize a visited[] array of size n with all values set to false.
+2. Call DFS(start).
+Procedure DFS(node):
+3. Mark node as visited.
+4. Print / Store the node as part of traversal.
+5. For each i from 0 to n - 1:
+   If adj[node][i] == 1 and visited[i] == false:
+       Call DFS(i) recursively.
+6. End for.
+
+2. ALGORITHM FOR BREADTH-FIRST SEARCH (BFS) USING ADJACENCY LIST:
+Input: Adjacency List adjList[], Number of nodes n, Start node start.
+Output: BFS traversal order of the graph.
+
+Steps:
+1. Initialize a visited[] array/set with all values set to false.
+2. Create an empty queue Q.
+3. Mark start as visited.
+4. Enqueue start into the queue Q.
+5. While Q is not empty:
+   a) Dequeue a node current.
+   b) Print / Store current as part of traversal.
+   c) For each neighbor in adjList[current]:
+      If neighbor is not visited:
+          Mark neighbor as visited.
+          Enqueue neighbor into Q.
+6. End while.
+
+--------------------------------------------------------------------------------
+OUTCOME, COMPLEXITY & CONCLUSION
+--------------------------------------------------------------------------------
+OUTCOME:
+The given graph is successfully represented using an Adjacency Matrix for DFS traversal and an Adjacency List for BFS traversal, displaying the correct traversal order starting from A.
+
+TIME AND SPACE COMPLEXITY:
+| Operation         | Time Complexity | Space Complexity |
+| DFS (Adj. Matrix) | O(V^2)          | O(V)             |
+| BFS (Adj. List)   | O(V + E)        | O(V)             |
+where V = number of vertices and E = number of edges.
+
+CONCLUSION:
+This assignment successfully demonstrates how a real-world scenario—navigating between city locations—can be modeled as a graph. Using Breadth-First Search with an adjacency list explores locations level-wise (ensuring shortest paths in unweighted graphs), while Depth-First Search using an adjacency matrix explores paths deeply before backtracking.
